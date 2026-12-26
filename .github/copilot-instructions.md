@@ -1,0 +1,1 @@
+Follow [.agents/rules/AGENTS.md](../.agents/rules/AGENTS.md) and dispatch all AI skill planning, building, editing, documentation, evaluation, auditing, and packaging tasks via [ROUTING.md](../ROUTING.md).

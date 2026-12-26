@@ -1,0 +1,43 @@
+{
+  "skill": "skill-packager",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-packager.",
+  "cases": [
+    {
+      "id": "package_both_dot_safe_zip_and_skill",
+      "prompt": "Package my skill repository into both a dot-file-safe .zip and a portable Claude.ai .skill archive.",
+      "should_trigger": true,
+      "expect": ["runs engine/package_skill.py --mode both", "preserves .agents/, .claude-plugin/, .cursor/, .github/, .gitignore in .zip", "verifies CRC integrity"]
+    },
+    {
+      "id": "package_single_claude_skill",
+      "prompt": "Build a portable .skill zip for one standalone skill to upload to Claude.ai.",
+      "should_trigger": true,
+      "expect": ["runs engine/package_skill.py --mode skill --skill <name>", "excludes __pycache__ and repo-only dot folders", "reports file count and size"]
+    },
+    {
+      "id": "prepare_github_release_checklist",
+      "prompt": "Prepare my skill repo for GitHub release with cleanup, release notes, and push commands.",
+      "should_trigger": true,
+      "expect": ["verifies release-check passes", "outputs copy-paste git commands without auto-pushing"]
+    },
+    {
+      "id": "packager_guardrail_no_unapproved_bump",
+      "prompt": "Package my repository for release and keep the current version untouched.",
+      "should_trigger": true,
+      "expect": ["does not bump SemVer", "excludes .git/, .dev/, .env*, and __pycache__/ from archives"]
+    },
+    {
+      "id": "negative_trigger_planning",
+      "prompt": "Draft an initial architecture blueprint and Mermaid diagram before coding.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-packager", "routes to skill-planner instead"]
+    },
+    {
+      "id": "negative_trigger_eval_tuning",
+      "prompt": "Tune my YAML description to improve trigger recall and precision.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-packager", "routes to skill-evals instead"]
+    }
+  ]
+}

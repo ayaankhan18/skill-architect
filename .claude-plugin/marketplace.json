@@ -1,0 +1,11 @@
+{
+  "name": "skill-architect-marketplace",
+  "owner": { "name": "Ayan Khan" },
+  "plugins": [
+    {
+      "name": "skill-architect",
+      "source": "./",
+      "description": "Two-Tier Cross-Agent AI Skill Engineering OS (7 standalone skills + 2 internal engine skills) for planning, creating, editing, documenting, evaluating, auditing, and packaging AI skills."
+    }
+  ]
+}

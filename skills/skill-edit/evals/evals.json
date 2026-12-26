@@ -1,0 +1,43 @@
+{
+  "skill": "skill-edit",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-edit.",
+  "cases": [
+    {
+      "id": "upgrade_existing_raw_skill",
+      "prompt": "Upgrade my existing skill folder to the cross-agent OS structure without breaking its native checker script.",
+      "should_trigger": true,
+      "expect": ["runs audit_skill.py --inspect first", "reads all native checkers before editing", "wires native checker into dev_mode.py release-check"]
+    },
+    {
+      "id": "refactor_monolith_skill",
+      "prompt": "Refactor my 450-line monolith SKILL.md into clean progressive-disclosure workflows and references.",
+      "should_trigger": true,
+      "expect": ["shrinks SKILL.md below 90 lines", "uses plain self-explanatory filenames", "links every extracted file with zero orphans"]
+    },
+    {
+      "id": "add_feature_preserve_version",
+      "prompt": "Edit my existing skill to add a new validation workflow without bumping the version number.",
+      "should_trigger": true,
+      "expect": ["keeps existing SemVer locked", "routes through Checkpoint 3 regression audit"]
+    },
+    {
+      "id": "edit_guardrail_no_unwanted_dotfiles",
+      "prompt": "Upgrade my Claude-only existing skill and do not add Cursor or GitHub Copilot config files.",
+      "should_trigger": true,
+      "expect": ["omits .cursor/ and .github/copilot-instructions.md", "keeps only selected agent pointers"]
+    },
+    {
+      "id": "negative_trigger_planning",
+      "prompt": "Draft an initial blueprint for a brand-new multi-agent project before creating any code.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-edit", "routes to skill-planner instead"]
+    },
+    {
+      "id": "negative_trigger_packaging",
+      "prompt": "Build a portable Claude.ai archive and verify zip CRC checksums.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-edit", "routes to skill-packager instead"]
+    }
+  ]
+}

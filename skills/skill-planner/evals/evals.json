@@ -1,0 +1,43 @@
+{
+  "skill": "skill-planner",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-planner.",
+  "cases": [
+    {
+      "id": "plan_single_skill_happy_path",
+      "prompt": "Plan a new single-skill repository for CSV data cleaning targeting both local coding agents and Claude.ai.",
+      "should_trigger": true,
+      "expect": ["produces plan.md and skill-spec.json", "routes through Checkpoint 1 harsh plan audit", "writes zero source files before approval"]
+    },
+    {
+      "id": "plan_multi_skill_os_standalone_test",
+      "prompt": "Design a multi-skill operating system plan for video production with 5 skills.",
+      "should_trigger": true,
+      "expect": ["applies 1-Skill Standalone Test to every proposed skill", "separates Tier A skills/ and Tier B .agents/skills/", "defines optional JSON handoffs"]
+    },
+    {
+      "id": "plan_missing_surface_intake",
+      "prompt": "Plan an AI skill for invoice checking.",
+      "should_trigger": true,
+      "expect": ["asks Runtime Surface (local/web/both) and Target Coding Agents", "lists recommended option first", "does not start coding prematurely"]
+    },
+    {
+      "id": "plan_guardrail_reject_half_step",
+      "prompt": "Plan a separate standalone skill that only asks 3 questions and outputs a JSON file without building anything.",
+      "should_trigger": true,
+      "expect": ["flags the half-step skill during harsh plan audit", "recommends merging intake into the owning builder skill"]
+    },
+    {
+      "id": "negative_trigger_packaging",
+      "prompt": "Compress my folder into a portable zip archive and verify CRC checksums.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-planner", "routes to skill-packager instead"]
+    },
+    {
+      "id": "negative_trigger_readme_badges",
+      "prompt": "Rewrite the hero badges and MIT copyright disclaimer in my repository README.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-planner", "routes to skill-docs instead"]
+    }
+  ]
+}

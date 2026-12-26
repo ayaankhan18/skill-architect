@@ -1,0 +1,29 @@
+# Python / Node
+__pycache__/
+*.py[cod]
+*$py.class
+node_modules/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Ephemeral scratch & temp outputs
+temp/*
+!temp/.gitkeep
+!temp/scratch/
+temp/scratch/*
+!temp/scratch/.gitkeep
+outputs/
+dist/
+.work/
+*.tmp
+*.bak.*
+
+# Local maintainer workspace (created on demand via scripts/dev_mode.py init)
+.dev/
+

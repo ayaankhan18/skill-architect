@@ -1,0 +1,43 @@
+{
+  "skill": "skill-docs",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-docs.",
+  "cases": [
+    {
+      "id": "redesign_flagship_readme",
+      "prompt": "Redesign my repository README.md with centered hero badges, Mermaid architecture diagram, and clean TOC.",
+      "should_trigger": true,
+      "expect": ["sets alt=\"\" on all hero badge img tags", "uses zero directory-only links", "verifies all #anchor slugs match headings"]
+    },
+    {
+      "id": "sync_dual_licenses_with_disclaimer",
+      "prompt": "Sync dual LICENSE.md files across root and all skill folders and add the User Responsibility disclaimer.",
+      "should_trigger": true,
+      "expect": ["writes byte-identical LICENSE.md to root and every skills/<name>/LICENSE.md", "includes User Responsibility and No Author Liability clause"]
+    },
+    {
+      "id": "write_mermaid_architecture_and_cli_docs",
+      "prompt": "Author docs/architecture.md, docs/flow.md, and docs/cli_reference.md for this repository.",
+      "should_trigger": true,
+      "expect": ["adds top ## Contents TOC", "quotes Mermaid labels with parentheses", "uses generic placeholders instead of hardcoded personal repos"]
+    },
+    {
+      "id": "docs_guardrail_respect_web_surface",
+      "prompt": "Write README.md for my web-chatbot-only skill without mentioning local install.sh or Downloads folders.",
+      "should_trigger": true,
+      "expect": ["omits install.sh and ~/Downloads/ instructions", "documents Claude.ai .skill upload cleanly"]
+    },
+    {
+      "id": "negative_trigger_crash_testing",
+      "prompt": "Stress-test my Python CLI scripts with invalid flags and nonexistent paths.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-docs", "routes to skill-audit instead"]
+    },
+    {
+      "id": "negative_trigger_packaging",
+      "prompt": "Compress my folder into a dot-file-preserving zip bundle.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-docs", "routes to skill-packager instead"]
+    }
+  ]
+}

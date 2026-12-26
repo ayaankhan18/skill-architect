@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ayaankhan18/skill-architect/schemas/audit_report.schema.json",
+  "title": "skill-architect Audit Report Schema",
+  "type": "object",
+  "required": ["target", "health_score", "errors", "warnings"],
+  "properties": {
+    "target": { "type": "string" },
+    "health_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "md_files": { "type": "integer", "minimum": 0 },
+    "py_files": { "type": "integer", "minimum": 0 },
+    "json_files": { "type": "integer", "minimum": 0 },
+    "errors": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

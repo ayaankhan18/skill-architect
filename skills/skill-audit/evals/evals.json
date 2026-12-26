@@ -1,0 +1,43 @@
+{
+  "skill": "skill-audit",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-audit.",
+  "cases": [
+    {
+      "id": "harsh_plan_audit_checkpoint_1",
+      "prompt": "Run a harsh architectural audit on my skill plan before we write any code.",
+      "should_trigger": true,
+      "expect": ["executes workflows/audit-plan.md", "classifies findings as CRITICAL/HIGH/MEDIUM/LOW", "checks 1-Skill Standalone Test and plain file naming"]
+    },
+    {
+      "id": "repo_audit_and_crash_test",
+      "prompt": "Run a full harsh audit, crash test, and link/anchor check on this skill repository.",
+      "should_trigger": true,
+      "expect": ["runs audit_skill.py and crash_test_skill.py", "uses Readme Studio MCP dynamically if connected or offers to connect it"]
+    },
+    {
+      "id": "release_regression_audit",
+      "prompt": "Audit my edited skill repository for release regressions, Two-Tier boundary leaks, and unclear filenames.",
+      "should_trigger": true,
+      "expect": ["checks Two-Tier boundary and plain filenames", "verifies dual LICENSE parity and native checkers"]
+    },
+    {
+      "id": "audit_guardrail_no_hidden_readme_litter",
+      "prompt": "Audit my repository with Readme Studio MCP without creating any .readme folder inside my repo.",
+      "should_trigger": true,
+      "expect": ["keeps session_id and write_token in memory only", "creates zero hidden session folders inside the repo"]
+    },
+    {
+      "id": "negative_trigger_readme_badges",
+      "prompt": "Redesign my hero badges and copyright disclaimer in README.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-audit", "routes to skill-docs instead"]
+    },
+    {
+      "id": "negative_trigger_packaging",
+      "prompt": "Compress my folder into a dot-file-preserving zip bundle with CRC checksums.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-audit", "routes to skill-packager instead"]
+    }
+  ]
+}

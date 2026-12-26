@@ -1,0 +1,10 @@
+{
+  "name": "skill-architect",
+  "version": "1.0.0",
+  "description": "Two-Tier Cross-Agent AI Skill Engineering OS (7 standalone Tier A skills: skill-planner, skill-creator, skill-edit, skill-docs, skill-evals, skill-audit, skill-packager + 2 Tier B internal engine skills: skill-interact, skill-self-heal) with dynamic Readme Studio MCP integration, adversarial crash testing, trigger evals, and dot-file-safe packaging.",
+  "author": { "name": "Ayan Khan" },
+  "homepage": "https://github.com/ayaankhan18/skill-architect",
+  "repository": "https://github.com/ayaankhan18/skill-architect",
+  "license": "MIT",
+  "keywords": ["agent-skills", "skill-architect", "skill-creator", "skill-audit", "skill-evals", "skill-packager", "cross-agent", "claude", "antigravity", "cursor", "codex"]
+}

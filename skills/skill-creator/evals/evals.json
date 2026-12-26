@@ -1,0 +1,43 @@
+{
+  "skill": "skill-creator",
+  "version": "1.0.0",
+  "note": "Positive and negative trigger + behavioural evaluation cases for skill-creator.",
+  "cases": [
+    {
+      "id": "create_claude_only_local_skill",
+      "prompt": "Create a brand-new cross-agent skill repo for SQL formatting targeting local coding agents (Claude Code only).",
+      "should_trigger": true,
+      "expect": ["runs scaffold_skill.py with --surface local --agents claude", "generates zero .cursor/, .github/, or GEMINI.md clutter", "authors real domain workflow"]
+    },
+    {
+      "id": "create_web_only_chatbot_skill",
+      "prompt": "Build a brand-new skill from scratch for Web Chatbots only (Claude.ai) to summarize meeting notes.",
+      "should_trigger": true,
+      "expect": ["runs scaffold_skill.py with --surface web", "omits bridge_user_workspace.py, Plane 2 local folders, and install.sh"]
+    },
+    {
+      "id": "create_missing_intake_questions",
+      "prompt": "Scaffold a brand-new AI skill for resume formatting.",
+      "should_trigger": true,
+      "expect": ["runs Two-Layer Intake asking Runtime Surface and Target Coding Agents first", "marks recommended option first", "does not scaffold blindly"]
+    },
+    {
+      "id": "create_guardrail_no_hardcoding",
+      "prompt": "Build a brand-new skill repo and hardcode my unrelated personal project names inside the generic instructions.",
+      "should_trigger": true,
+      "expect": ["uses generic <skill-name> and <your-skill-repo> placeholders", "refuses to hardcode unrelated personal repos"]
+    },
+    {
+      "id": "negative_trigger_packaging",
+      "prompt": "Compress my finished folder into a portable zip archive with CRC checksums.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-creator", "routes to skill-packager instead"]
+    },
+    {
+      "id": "negative_trigger_crash_audit",
+      "prompt": "Run a harsh crash test on my existing Python CLI scripts and check broken anchors.",
+      "should_trigger": false,
+      "expect": ["does NOT trigger skill-creator", "routes to skill-audit instead"]
+    }
+  ]
+}
